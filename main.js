@@ -6,102 +6,13 @@
 // Wait for DOM to be fully loaded
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize all components
-    initVideoPlayer();
     initSmoothScroll();
     initMobileMenu();
     initFAQAccordion();
     initScrollAnimations();
     initThreeScene();
+    initVideoErrorHandling();
 });
-
-/**
- * Initialize local video player with custom controls
- */
-function initVideoPlayer() {
-    const videoPlayer = document.getElementById('localVideoPlayer');
-    const playPauseBtn = document.querySelector('.play-pause-btn');
-    const muteUnmuteBtn = document.querySelector('.mute-unmute-btn');
-    const volumeSlider = document.getElementById('volumeSlider');
-    
-    if (!videoPlayer) return;
-    
-    // Play/Pause button functionality
-    if (playPauseBtn) {
-        playPauseBtn.addEventListener('click', function() {
-            if (videoPlayer.paused) {
-                videoPlayer.play();
-                this.textContent = '⏸️ Pause';
-            } else {
-                videoPlayer.pause();
-                this.textContent = '▶️ Play';
-            }
-        });
-    }
-    
-    // Mute/Unmute button functionality
-    if (muteUnmuteBtn) {
-        muteUnmuteBtn.addEventListener('click', function() {
-            videoPlayer.muted = !videoPlayer.muted;
-            this.textContent = videoPlayer.muted ? '🔊 Unmute' : '🔇 Mute';
-            
-            // Update volume slider to reflect mute state
-            if (videoPlayer.muted) {
-                volumeSlider.value = 0;
-            } else {
-                volumeSlider.value = videoPlayer.volume;
-            }
-        });
-    }
-    
-    // Volume slider functionality
-    if (volumeSlider) {
-        volumeSlider.addEventListener('input', function() {
-            videoPlayer.volume = this.value;
-            videoPlayer.muted = (this.value == 0);
-            
-            // Update mute button text
-            if (muteUnmuteBtn) {
-                muteUnmuteBtn.textContent = videoPlayer.muted ? '🔊 Unmute' : '🔇 Mute';
-            }
-        });
-    }
-    
-    // Update UI based on video state changes
-    videoPlayer.addEventListener('play', function() {
-        if (playPauseBtn) {
-            playPauseBtn.textContent = '⏸️ Pause';
-        }
-    });
-    
-    videoPlayer.addEventListener('pause', function() {
-        if (playPauseBtn) {
-            playPauseBtn.textContent = '▶️ Play';
-        }
-    });
-    
-    videoPlayer.addEventListener('volumechange', function() {
-        if (volumeSlider && !videoPlayer.muted) {
-            volumeSlider.value = videoPlayer.volume;
-        }
-    });
-    
-    // Handle video loading errors
-    videoPlayer.addEventListener('error', function(e) {
-        console.error('Video loading error:', e);
-        const videoWrapper = document.querySelector('.video-wrapper');
-        if (videoWrapper) {
-            const errorMsg = document.createElement('div');
-            errorMsg.className = 'video-error';
-            errorMsg.innerHTML = `
-                <p style="color: #BF3604; padding: 20px; text-align: center;">
-                    <i class="fas fa-exclamation-triangle"></i> 
-                    Video failed to load. Please check if the file exists at: assets/videos/tab.mp4
-                </p>
-            `;
-            videoWrapper.appendChild(errorMsg);
-        }
-    });
-}
 
 /**
  * Initialize smooth scrolling for anchor links
@@ -311,18 +222,42 @@ function initThreeScene() {
 }
 
 /**
+ * Handle video loading errors
+ */
+function initVideoErrorHandling() {
+    const videoPlayer = document.getElementById('localVideoPlayer');
+    if (!videoPlayer) return;
+    
+    // Handle video loading errors
+    videoPlayer.addEventListener('error', function(e) {
+        console.error('Video loading error:', e);
+        const videoWrapper = document.querySelector('.video-wrapper');
+        if (videoWrapper) {
+            const errorMsg = document.createElement('div');
+            errorMsg.className = 'video-error';
+            errorMsg.innerHTML = `
+                <p style="color: #BF3604; padding: 20px; text-align: center;">
+                    <i class="fas fa-exclamation-triangle"></i> 
+                    Video failed to load. Please check if the file exists at: assets/videos/gameplay.mp4
+                </p>
+            `;
+            videoWrapper.appendChild(errorMsg);
+        }
+    });
+    
+    // Add event listener for successful loading
+    videoPlayer.addEventListener('loadeddata', function() {
+        console.log('Video loaded successfully');
+    });
+}
+
+/**
  * Handle window resize events
  */
 window.addEventListener('resize', function() {
     // Close mobile menu on larger screens
     if (window.innerWidth > 768) {
         closeMobileMenu();
-    }
-    
-    // Update any responsive elements if needed
-    const videoPlayer = document.getElementById('localVideoPlayer');
-    if (videoPlayer) {
-        // Reset video aspect ratio or other responsive adjustments
     }
 });
 
@@ -366,12 +301,12 @@ addAnimationStyles();
 // Export functions for potential module usage (optional)
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-        initVideoPlayer,
         initSmoothScroll,
         initMobileMenu,
         initFAQAccordion,
         initScrollAnimations,
         initThreeScene,
+        initVideoErrorHandling,
         closeMobileMenu
     };
 }
