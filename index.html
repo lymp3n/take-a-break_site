@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take a Break - Albion Online Guild</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+</head>
+<body>
+    <!-- Hero Section with 3D Scene -->
+    <section id="hero" class="fullscreen">
+        <canvas id="three-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="main-title">Take a Break</h1>
+            <p class="subtitle">A guild for those who play seriously, but without stress</p>
+            <p class="tagline">We help you grow, win, and enjoy the game</p>
+            <div class="cta-buttons">
+                <a href="#join" class="btn btn-primary">Join Discord</a>
+                <a href="#goals" class="btn btn-secondary">Guild Goals</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="logo">Take a Break</div>
+            <ul class="nav-menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#activities">Activities</a></li>
+                <li><a href="#rules">Rules</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#join">Join</a></li>
+                <li><a href="#contacts">Contacts</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Us -->
+    <section id="about" class="section">
+        <div class="container glass">
+            <h2 class="section-title">Our Philosophy</h2>
+            <div class="about-content">
+                <p class="philosophy-text">We create a community where everyone can find their path in the world of Albion. Without toxicity, with respect for every player, regardless of experience and skill.</p>
+                <div class="values">
+                    <div class="value-item">
+                        <i class="fas fa-heart"></i>
+                        <span>No Toxicity</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-handshake"></i>
+                        <span>Respect</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-seedling"></i>
+                        <span>Growth</span>
+                    </div>
+                    <div class="value-item">
+                        <i class="fas fa-crown"></i>
+                        <span>Leadership</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals and Achievements -->
+    <section id="goals" class="section dark">
+        <div class="container">
+            <h2 class="section-title">Our Goals and Achievements</h2>
+            <div class="timeline">
+                <div class="timeline-item completed">
+                    <div class="timeline-marker">✓</div>
+                    <div class="timeline-content">
+                        <h3>Recruit 50 active members</h3>
+                        <p>Achieved 03/15/2024</p>
+                    </div>
+                </div>
+                <div class="timeline-item completed">
+                    <div class="timeline-marker">✓</div>
+                    <div class="timeline-content">
+                        <h3>Open Level 2 Guild Island</h3>
+                        <p>Achieved 04/01/2024</p>
+                    </div>
+                </div>
+                <div class="timeline-item current">
+                    <div class="timeline-marker">●</div>
+                    <div class="timeline-content">
+                        <h3>Form 2 stable PvP teams (5v5)</h3>
+                        <p>In Progress</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <h3>Complete 10 successful Black Zone raids</h3>
+                        <p>Goal for May 2024</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker">○</div>
+                    <div class="timeline-content">
+                        <h3>Capture and hold an outpost</h3>
+                        <p>Goal for Summer 2024</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities -->
+    <section id="activities" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Activities</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Mists</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <h3>Black Zone Raids</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-dungeon"></i>
+                    <h3>Avalonian Dungeons</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-crosshairs"></i>
+                    <h3>Hellgates 5v5</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-gem"></i>
+                    <h3>Crystal League</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-flag"></i>
+                    <h3>Outpost Captures</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-hat-wizard"></i>
+                    <h3>Corrupted Dungeons</h3>
+                </div>
+                <div class="activity-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Guild Events</h3>
+                </div>
+            </div>
+            
+            <!-- Local Video Player -->
+            <div class="video-container glass">
+                <h3>Our Gameplay</h3>
+                <div class="video-wrapper">
+                    <video 
+                        id="localVideoPlayer" 
+                        width="100%" 
+                        height="auto" 
+                        controls 
+                        preload="metadata"
+                        poster="assets/images/video-preview.jpg"
+                        playsinline>
+                        <source src="assets/videos/tab.mp4" type="video/mp4">
+                        <source src="assets/videos/tab.webm" type="video/webm">
+                        <p>Your browser doesn't support HTML5 video. 
+                           <a href="assets/videos/tab.mp4">Download the video file</a> to watch it.
+                        </p>
+                    </video>
+                    <div class="custom-controls">
+                        <button class="play-pause-btn" title="Play/Pause">▶️ Play/Pause</button>
+                        <button class="mute-unmute-btn" title="Mute/Unmute">🔇 Sound On/Off</button>
+                        <input type="range" id="volumeSlider" min="0" max="1" step="0.1" value="1" title="Volume">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules -->
+    <section id="rules" class="section dark">
+        <div class="container">
+            <h2 class="section-title">Rules and Atmosphere</h2>
+            <div class="rules-container">
+                <div class="rules-column glass">
+                    <h3><i class="fas fa-heart"></i> General Rules</h3>
+                    <ul class="rules-list">
+                        <li>Respect all guild members</li>
+                        <li>No discrimination of any kind</li>
+                        <li>Help new players learn the game</li>
+                        <li>Constructive criticism instead of toxicity</li>
+                        <li>Activity in Discord and voice channels</li>
+                    </ul>
+                </div>
+                <div class="rules-column glass">
+                    <h3><i class="fas fa-gamepad"></i> Game Rules</h3>
+                    <ul class="rules-list">
+                        <li>Mandatory participation in 2 CTAs per week</li>
+                        <li>Use of guild marketplace</li>
+                        <li>Reporting on raids and activities</li>
+                        <li>Following group leader instructions</li>
+                        <li>Open leadership positions for active members</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section id="benefits" class="section">
+        <div class="container">
+            <h2 class="section-title">What We Offer</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-island-tropical"></i>
+                    </div>
+                    <h3>Guild Island</h3>
+                    <p>Level 2 island with treasury and all necessary buildings</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-users-cog"></i>
+                    </div>
+                    <h3>Stable Teams</h3>
+                    <p>Forming teams for 5v5, small scale, and outposts</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>Internal Economy</h3>
+                    <p>Profitable marketplace, help with crafting and resources</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <h3>Recruitment System</h3>
+                    <p>300k silver for each recruited friend who stays</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Activity Schedule</h3>
+                    <p>Clear event schedule in Discord</p>
+                </div>
+                <div class="benefit-card glass">
+                    <div class="benefit-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>Training and Guides</h3>
+                    <p>Help learning game mechanics from experienced players</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Join -->
+    <section id="join" class="section dark">
+        <div class="container">
+            <h2 class="section-title">How to Join the Guild</h2>
+            <div class="join-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Join Discord</h3>
+                        <p>Follow the link and introduce yourself in #introductions</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Complete Interview</h3>
+                        <p>Short conversation with an officer about your goals and experience</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Join Guild In-Game</h3>
+                        <p>After approval, you'll receive a guild invitation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="final-cta">
+                <h3>Ready to Join?</h3>
+                <div class="cta-buttons">
+                    <a href="https://discord.gg/your_link" class="btn btn-primary btn-large" target="_blank">
+                        <i class="fab fa-discord"></i> Join Discord
+                    </a>
+                    <a href="#contacts" class="btn btn-secondary btn-large">
+                        <i class="fas fa-info-circle"></i> Ask Questions
+                    </a>
+                </div>
+                <p class="bonus-note">Remember: 300k silver for each recruited friend!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts and FAQ -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Contacts and FAQ</h2>
+            <div class="contacts-content">
+                <div class="contacts-list glass">
+                    <h3>Our Leaders</h3>
+                    <div class="contact-item">
+                        <h4><i class="fab fa-discord"></i> Guild Master</h4>
+                        <p>Discord: LeaderName#1234</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4><i class="fab fa-discord"></i> Recruitment Officer</h4>
+                        <p>Discord: Recruiter#5678</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4><i class="fab fa-discord"></i> PvP Commander</h4>
+                        <p>Discord: Commander#9012</p>
+                    </div>
+                </div>
+                
+                <div class="faq glass">
+                    <h3>Frequently Asked Questions</h3>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Is CTA participation mandatory?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, participation in 2 CTAs per week is mandatory for all active guild members.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What if I'm new to Albion Online?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We welcome newcomers! Experienced players will help you get started, provide guides and starting gear.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>How does the guild marketplace work?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We offer internal prices for resources and gear, beneficial for all guild members.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">Take a Break</div>
+                <p class="footer-disclaimer">This project is fan-made and not affiliated with Albion Online or Sandbox Interactive GmbH.</p>
+                <p class="footer-copyright">© 2024 "Take a Break" Guild. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="utils/three-scene.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
